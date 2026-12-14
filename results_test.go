@@ -80,15 +80,6 @@ func TestClientHintsReachTheResult(t *testing.T) {
 		}
 		check(t, res.ClientHints)
 	})
-	t.Run("akamai sbsd without ScriptUrl", func(t *testing.T) {
-		s, tr := stubSession(body)
-		if _, err := s.GenerateSbsdData(ctx, &SbsdInput{}); err == nil || !strings.Contains(err.Error(), "ScriptUrl") {
-			t.Errorf("err = %v, want one naming ScriptUrl", err)
-		}
-		if tr.lastURL != "" {
-			t.Errorf("a request was made to %s", tr.lastURL)
-		}
-	})
 	t.Run("akamai telemetry", func(t *testing.T) {
 		s, _ := stubSession(body)
 		res, err := s.GenerateTelemetry(ctx, &TelemetryInput{})

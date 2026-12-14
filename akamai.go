@@ -2,7 +2,6 @@ package hyper
 
 import (
 	"context"
-	"errors"
 	"fmt"
 )
 
@@ -76,12 +75,8 @@ func (s *Session) GeneratePixelData(ctx context.Context, input *PixelInput) (*Pi
 }
 
 // GenerateSbsdData returns the sbsd payload, the context for the next sbsd request, and the Accept-CH client hints
-// for the device, using the Hyper Solutions API. [SbsdInput.ScriptUrl] is required: without it no request is made
-// and an error is returned.
+// for the device, using the Hyper Solutions API.
 func (s *Session) GenerateSbsdData(ctx context.Context, input *SbsdInput) (*SbsdResult, error) {
-	if input.ScriptUrl == "" {
-		return nil, errors.New("missing ScriptUrl: the absolute src of the SBSD script tag, query included, is required on every sbsd request")
-	}
 	response, err := sendScriptRequest(ctx, s, "https://akm.hypersolutions.co/sbsd", input, input.Script, func() *SbsdInput {
 		withoutScript := *input
 		withoutScript.Script = ""
