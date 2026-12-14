@@ -108,7 +108,7 @@ type SbsdInput struct {
 	// Required on every request, with or without a Context: the API rejects an
 	// SBSD request without it. The fingerprint's resource-timing signal carries
 	// the script's own entry the way a browser's does.
-	ScriptUrl string `json:"scriptUrl,omitempty"`
+	ScriptUrl string `json:"scriptUrl"`
 
 	AcceptLanguage string `json:"acceptLanguage"`
 	IP             string `json:"ip"`
