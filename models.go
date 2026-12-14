@@ -105,10 +105,11 @@ type SbsdInput struct {
 	Script string `json:"script"`
 
 	// ScriptUrl is the absolute src of the SBSD script tag, query included.
-	// Required on every request, with or without a Context: the API rejects an
-	// SBSD request without it. The fingerprint's resource-timing signal carries
-	// the script's own entry the way a browser's does.
-	ScriptUrl string `json:"scriptUrl,omitempty"`
+	// Required on every request, with or without a Context:
+	// [Session.GenerateSbsdData] returns an error without it. The fingerprint's
+	// resource-timing signal carries the script's own entry the way a browser's
+	// does.
+	ScriptUrl string `json:"scriptUrl"`
 
 	AcceptLanguage string `json:"acceptLanguage"`
 	IP             string `json:"ip"`

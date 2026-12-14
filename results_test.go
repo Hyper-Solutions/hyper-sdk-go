@@ -74,11 +74,20 @@ func TestClientHintsReachTheResult(t *testing.T) {
 	})
 	t.Run("akamai sbsd", func(t *testing.T) {
 		s, _ := stubSession(body)
-		res, err := s.GenerateSbsdData(ctx, &SbsdInput{})
+		res, err := s.GenerateSbsdData(ctx, &SbsdInput{ScriptUrl: "https://example.com/abc.js?v=1"})
 		if err != nil {
 			t.Fatal(err)
 		}
 		check(t, res.ClientHints)
+	})
+	t.Run("akamai sbsd without ScriptUrl", func(t *testing.T) {
+		s, tr := stubSession(body)
+		if _, err := s.GenerateSbsdData(ctx, &SbsdInput{}); err == nil || !strings.Contains(err.Error(), "ScriptUrl") {
+			t.Errorf("err = %v, want one naming ScriptUrl", err)
+		}
+		if tr.lastURL != "" {
+			t.Errorf("a request was made to %s", tr.lastURL)
+		}
 	})
 	t.Run("akamai telemetry", func(t *testing.T) {
 		s, _ := stubSession(body)
@@ -197,9 +206,10 @@ func TestTelemetryWireAndEndpoints(t *testing.T) {
 	}
 }
 
-// Kasada strict and SBSD scriptUrl are optional: absent from the body unless
-// set, and sent when set (models_easyjson.go is generated, so a field missing
-// from the codec would silently never reach the API).
+// Kasada strict is optional: absent from the body unless set, and sent when
+// set. SBSD scriptUrl is required and always in the body (models_easyjson.go is
+// generated, so a field missing from the codec would silently never reach the
+// API).
 func TestStrictAndScriptUrlOnTheWire(t *testing.T) {
 	cases := []struct {
 		name  string
@@ -209,7 +219,7 @@ func TestStrictAndScriptUrlOnTheWire(t *testing.T) {
 	}{
 		{"kasada strict unset", &KasadaPayloadInput{}, `"strict"`, false},
 		{"kasada strict set", &KasadaPayloadInput{Strict: true}, `"strict":true`, true},
-		{"sbsd scriptUrl unset", &SbsdInput{}, `"scriptUrl"`, false},
+		{"sbsd scriptUrl unset", &SbsdInput{}, `"scriptUrl":""`, true},
 		{"sbsd scriptUrl set", &SbsdInput{ScriptUrl: "https://example.com/abc.js?v=1"}, `"scriptUrl":"https://example.com/abc.js?v=1"`, true},
 	}
 	for _, tc := range cases {

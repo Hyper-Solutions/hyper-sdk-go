@@ -124,7 +124,7 @@ func TestSendsScriptHashFirst(t *testing.T) {
 			return err
 		},
 		"akamai sbsd": func(s *Session) error {
-			_, err := s.GenerateSbsdData(ctx, &SbsdInput{Uuid: "u", Script: bundle})
+			_, err := s.GenerateSbsdData(ctx, &SbsdInput{Uuid: "u", Script: bundle, ScriptUrl: "https://example.com/abc.js?v=1"})
 			return err
 		},
 		"interstitial": func(s *Session) error {

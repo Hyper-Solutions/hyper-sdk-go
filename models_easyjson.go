@@ -805,7 +805,7 @@ func easyjsonD2b7633eEncodeGithubComHyperSolutionsHyperSdkGoV46(out *jwriter.Wri
 		out.RawString(prefix)
 		out.String(string(in.Script))
 	}
-	if in.ScriptUrl != "" {
+	{
 		const prefix string = ",\"scriptUrl\":"
 		out.RawString(prefix)
 		out.String(string(in.ScriptUrl))
